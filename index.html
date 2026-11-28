@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkLaunch | Youth Enterprise & Training Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <a class="brand" onclick="switchView('explore')">
+                <div class="brand-icon">🚀</div>
+                <span>SparkLaunch</span>
+            </a>
+            <nav class="nav-tabs" id="navTabs">
+                <button class="nav-btn active" data-view="explore" onclick="switchView('explore')">Explore</button>
+                <button class="nav-btn" data-view="training" onclick="switchView('training')">Training Hub</button>
+                <button class="nav-btn" data-view="enterprise" onclick="switchView('enterprise')">Startup & Grants</button>
+                <button class="nav-btn" data-view="mentorship" onclick="switchView('mentorship')">Mentorship</button>
+                <button class="nav-btn" data-view="dashboard" onclick="switchView('dashboard')">
+                    My Dashboard <span class="badge-count" id="navBadge">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- VIEW 1: EXPLORE & OVERVIEW -->
+        <section id="view-explore" class="view-section active">
+            <div class="hero">
+                <div>
+                    <span class="hero-tag">Youth Empowerment & Venture Studio</span>
+                    <h1>Turn Bold Ideas Into Thriving Youth Enterprises.</h1>
+                    <p>Gain practical digital, financial, and business skills, validate your startup pitch, connect with industry mentors, and unlock seed funding.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-white" onclick="switchView('training')">Start Learning Free →</button>
+                        <button class="btn btn-secondary" onclick="switchView('enterprise')">Build Your Pitch</button>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>14,200+</h3>
+                        <p>Youth Trained</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>$480K</h3>
+                        <p>Seed Grants Awarded</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>340+</h3>
+                        <p>Youth Startups Launched</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>92%</h3>
+                        <p>Employment / Venture Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>Your 3-Step Launchpad Journey</h2>
+                <p>Structured pathways designed for aspiring founders, freelancers, and young innovators.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <span class="pill pill-indigo" style="margin-bottom: 0.75rem;">Step 01 • Skill Up</span>
+                        <h3 style="margin-bottom: 0.5rem;">Practical Skills Training</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem;">Master high-demand competencies in digital marketing, bookkeeping, coding, and sustainable agribusiness with interactive modules.</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="switchView('training')">Browse Courses →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="pill pill-green" style="margin-bottom: 0.75rem;">Step 02 • Validate & Fund</span>
+                        <h3 style="margin-bottom: 0.5rem;">Enterprise & Seed Grants</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem;">Draft your Lean Business Pitch Canvas in minutes and apply directly to youth micro-grants and zero-interest starter loans.</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="switchView('enterprise')">Open Pitch Builder →</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="pill pill-amber" style="margin-bottom: 0.75rem;">Step 03 • Scale</span>
+                        <h3 style="margin-bottom: 0.5rem;">1-on-1 Founder Mentorship</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem;">Book free advisory sessions with experienced entrepreneurs, accountants, and tech leads to overcome early hurdles.</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="switchView('mentorship')">Meet Mentors →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: TRAINING HUB -->
+        <section id="view-training" class="view-section">
+            <div class="section-header">
+                <h2>Youth Skills & Training Hub</h2>
+                <p>Select a track, enroll in courses, and check off lessons to track your certification progress.</p>
+            </div>
+
+            <div class="filter-bar" id="courseFilters">
+                <button class="filter-chip active" data-cat="All" onclick="filterCourses('All')">All Tracks</button>
+                <button class="filter-chip" data-cat="Digital Marketing" onclick="filterCourses('Digital Marketing')">Digital Marketing</button>
+                <button class="filter-chip" data-cat="Financial Literacy" onclick="filterCourses('Financial Literacy')">Financial Literacy</button>
+                <button class="filter-chip" data-cat="Tech & Coding" onclick="filterCourses('Tech & Coding')">Tech & Coding</button>
+                <button class="filter-chip" data-cat="Agribusiness" onclick="filterCourses('Agribusiness')">Agribusiness</button>
+                <button class="filter-chip" data-cat="Freelancing" onclick="filterCourses('Freelancing')">Freelancing</button>
+            </div>
+
+            <div class="grid-3" id="coursesGrid"></div>
+        </section>
+
+        <!-- VIEW 3: STARTUP & GRANTS -->
+        <section id="view-enterprise" class="view-section">
+            <div class="section-header">
+                <h2>Enterprise Launchpad & Seed Funding</h2>
+                <p>Structure your business model and submit applications for active youth funding rounds.</p>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 3rem;">
+                <!-- PITCH CANVAS BUILDER -->
+                <div class="card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h3>💡 Lean Business Pitch Canvas</h3>
+                            <button class="btn btn-outline btn-sm" onclick="fillSamplePitch()">Auto-Fill Sample</button>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">Save your venture summary to your dashboard to unlock grant applications.</p>
+
+                        <form id="pitchForm" onsubmit="savePitch(event)">
+                            <div class="form-group">
+                                <label for="ventureName">Venture / Startup Name *</label>
+                                <input type="text" id="ventureName" class="form-control" placeholder="e.g., GreenCycle Packaging" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ventureProblem">Problem You Are Solving *</label>
+                                <textarea id="ventureProblem" class="form-control" placeholder="What pain point do your customers face?" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="ventureSolution">Your Product / Solution *</label>
+                                <textarea id="ventureSolution" class="form-control" placeholder="How does your product or service solve it uniquely?" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="ventureMarket">Target Customers & Revenue Model *</label>
+                                <input type="text" id="ventureMarket" class="form-control" placeholder="e.g., Local cafes & restaurants via B2B subscription" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fundingNeeded">Seed Capital Needed ($ USD) *</label>
+                                <input type="number" id="fundingNeeded" class="form-control" placeholder="e.g., 1500" min="100" max="50000" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Save Pitch to My Dashboard</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- GRANTS & MICRO-LOANS -->
+                <div>
+                    <h3 style="margin-bottom: 1rem;">💰 Active Seed Grants & Micro-Loans</h3>
+                    <div id="grantsList" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+                </div>
+            </div>
+
+            <!-- YOUTH STARTUP SHOWCASE -->
+            <div class="section-header">
+                <h2>Youth Startup Showcase</h2>
+                <p>Real ventures built by alumni of the SparkLaunch program.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <span class="pill pill-green" style="margin-bottom: 0.6rem;">AgriTech • $2,500 Grant</span>
+                        <h4>SolarDry Harvest</h4>
+                        <p style="font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 0.5rem;">Founded by Amina K. (Age 22)</p>
+                        <p style="font-size: 0.92rem; color: var(--text-muted);">Low-cost solar food dehydrators helping smallholder fruit farmers cut post-harvest spoilage by 65%.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div>
+                        <span class="pill pill-indigo" style="margin-bottom: 0.6rem;">EdTech • $3,000 Grant</span>
+                        <h4>CodeBridge Tutors</h4>
+                        <p style="font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 0.5rem;">Founded by David M. (Age 20)</p>
+                        <p style="font-size: 0.92rem; color: var(--text-muted);">Peer-to-peer mobile coding bootcamps teaching web development to high school students across 12 towns.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div>
+                        <span class="pill pill-amber" style="margin-bottom: 0.6rem;">Circular Economy • $1,800 Grant</span>
+                        <h4>ReThread Studio</h4>
+                        <p style="font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 0.5rem;">Founded by Sofia R. (Age 24)</p>
+                        <p style="font-size: 0.92rem; color: var(--text-muted);">Upcycling textile offcuts into durable laptop sleeves and school backpacks crafted by 8 young tailors.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: MENTORSHIP DIRECTORY -->
+        <section id="view-mentorship" class="view-section">
+            <div class="section-header">
+                <h2>Founder Mentorship & Advisory</h2>
+                <p>Book free 30-minute virtual office hours with vetted industry leaders.</p>
+            </div>
+
+            <div class="filter-bar" id="mentorFilters">
+                <button class="filter-chip active" data-spec="All" onclick="filterMentors('All')">All Specialties</button>
+                <button class="filter-chip" data-spec="Startup Strategy" onclick="filterMentors('Startup Strategy')">Startup Strategy</button>
+                <button class="filter-chip" data-spec="Finance & Grants" onclick="filterMentors('Finance & Grants')">Finance & Grants</button>
+                <button class="filter-chip" data-spec="Tech & Product" onclick="filterMentors('Tech & Product')">Tech & Product</button>
+                <button class="filter-chip" data-spec="Marketing & Sales" onclick="filterMentors('Marketing & Sales')">Marketing & Sales</button>
+            </div>
+
+            <div class="grid-3" id="mentorsGrid"></div>
+        </section>
+
+        <!-- VIEW 5: PERSONAL YOUTH DASHBOARD -->
+        <section id="view-dashboard" class="view-section">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h2>My Launchpad Dashboard</h2>
+                    <p>Your saved training progress, venture pitch, grant status, and mentor calls.</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="resetDemoData()">Reset All Data</button>
+            </div>
+
+            <!-- METRICS ROW -->
+            <div class="grid-3" style="margin-bottom: 2rem;">
+                <div class="card">
+                    <span style="color: var(--text-muted); font-size: 0.88rem; font-weight: 600;">ENROLLED COURSES</span>
+                    <h2 id="dashCourseCount" style="font-size: 2rem; color: var(--primary); margin: 0.25rem 0;">0</h2>
+                    <span id="dashLessonSummary" style="font-size: 0.85rem; color: var(--secondary-hover); font-weight: 600;">0 lessons completed</span>
+                </div>
+                <div class="card">
+                    <span style="color: var(--text-muted); font-size: 0.88rem; font-weight: 600;">GRANT APPLICATIONS</span>
+                    <h2 id="dashGrantCount" style="font-size: 2rem; color: var(--secondary); margin: 0.25rem 0;">0</h2>
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">Submitted for review</span>
+                </div>
+                <div class="card">
+                    <span style="color: var(--text-muted); font-size: 0.88rem; font-weight: 600;">MENTOR SESSIONS</span>
+                    <h2 id="dashMentorCount" style="font-size: 2rem; color: var(--accent); margin: 0.25rem 0;">0</h2>
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">Upcoming 1-on-1 calls</span>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <!-- ENROLLED COURSES LIST -->
+                <div class="card">
+                    <div>
+                        <h3 style="margin-bottom: 1rem;">📚 My Active Courses</h3>
+                        <div id="dashCoursesContainer"></div>
+                    </div>
+                </div>
+
+                <!-- SAVED PITCH & GRANTS -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="card">
+                        <div>
+                            <h3 style="margin-bottom: 0.75rem;">🚀 My Saved Venture Pitch</h3>
+                            <div id="dashPitchContainer"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <h3 style="margin-bottom: 0.75rem;">📅 Booked Mentorship Calls</h3>
+                            <div id="dashMentorsContainer"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: COURSE CURRICULUM -->
+    <div class="modal-backdrop" id="courseModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <span class="pill pill-indigo" id="modalCourseCat">Category</span>
+                    <h3 id="modalCourseTitle" style="margin-top: 0.4rem;">Course Title</h3>
+                </div>
+                <button class="close-btn" onclick="closeModal('courseModal')">&times;</button>
+            </div>
+            <p id="modalCourseDesc" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem;"></p>
+            <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem;">Interactive Modules (Click to mark complete):</h4>
+            <div id="modalLessonsList"></div>
+            <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end; gap: 0.75rem;">
+                <button class="btn btn-outline" onclick="closeModal('courseModal')">Close</button>
+                <button class="btn btn-primary" id="modalEnrollBtn">Enroll Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: MENTOR BOOKING -->
+    <div class="modal-backdrop" id="mentorModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <span class="pill pill-amber">1-on-1 Advisory</span>
+                    <h3 id="modalMentorName" style="margin-top: 0.4rem;">Book Session</h3>
+                </div>
+                <button class="close-btn" onclick="closeModal('mentorModal')">&times;</button>
+            </div>
+            <form id="bookingForm" onsubmit="confirmBooking(event)">
+                <input type="hidden" id="bookingMentorId">
+                <div class="form-group">
+                    <label for="bookingTopic">What would you like help with? *</label>
+                    <input type="text" id="bookingTopic" class="form-control" placeholder="e.g., Reviewing my pricing & go-to-market plan" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookingSlot">Preferred Time Slot *</label>
+                    <select id="bookingSlot" class="form-control" required>
+                        <option value="Tomorrow, 10:00 AM">Tomorrow, 10:00 AM</option>
+                        <option value="Thursday, 2:30 PM">Thursday, 2:30 PM</option>
+                        <option value="Friday, 4:00 PM">Friday, 4:00 PM</option>
+                        <option value="Saturday, 11:00 AM">Saturday, 11:00 AM</option>
+                    </select>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('mentorModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast">Action saved!</div>
+
+    <!-- EXTERNAL JAVASCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>
